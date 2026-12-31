@@ -1,0 +1,25 @@
+<canvas #sky id="sky"></canvas>
+<div #root>
+<section><div class="big">🥂</div><h1>Happy New Year 2027,<em>{{ config.name }}</em></h1>
+<p>May 2027 bring golden mornings, bold adventures and gentle peace.</p>
+<button class="gold" id="toast" (click)="toast()">Toast to 2027</button></section>
+
+<section #s2 id="s2"><h2>Awaken five blessings for 2027</h2><p>Tap each one to move the clock toward midnight.</p>
+<svg id="clock" [class.lit]="lit()" viewBox="0 0 100 100" role="img" aria-label="Midnight clock"><circle cx="50" cy="50" r="46" fill="#1d3272" stroke="#d9a94a" stroke-width="5"/>
+<path d="M50 10v7M90 50h-7M50 90v-7M10 50h7" stroke="#fff1cf" stroke-width="2"/>
+<line id="h" x1="50" y1="50" x2="50" y2="28" stroke-width="4" [style.transform]="'rotate(' + clockAngle() + 'deg)'"/><line x1="50" y1="50" x2="50" y2="16" stroke-width="2"/></svg>
+<div id="sparks">
+  @for (b of config.blessings; track b.name; let i = $index) {
+    <button [class.on]="awakened().includes(i)" (click)="bless(i)">{{ b.name }}</button>
+  }
+</div><p class="card" id="msg" aria-live="polite">{{ message() }}</p></section>
+
+<section><h2>A letter for you</h2>
+<button class="gold" id="seal" [hidden]="!sealed()" (click)="breakSeal()">💌 Break the seal</button>
+<p class="card" id="letter" [hidden]="sealed()">{{ config.letter }}<br>{{ config.signature }}</p>
+<h2>Our moments</h2><div class="photos"><div>💑</div><div>🌅</div><div>🏡</div></div></section>
+
+<section><h2>Unwrap your 2027 surprise</h2>
+<button class="big" id="gift" aria-label="Open the gift" (click)="openGift()">{{ giftOpen() ? '🎉' : '🎁' }}</button>
+<div class="card" id="final" [hidden]="!giftOpen()"><h2>Happy New Year 2027</h2><p>I would choose you again, every single year.</p><button class="gold" id="fire" (click)="fire()">Launch fireworks</button></div></section>
+</div>
